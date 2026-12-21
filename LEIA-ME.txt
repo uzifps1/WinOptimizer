@@ -1,0 +1,61 @@
+WinOptimizer v0.68 - versão dividida em módulos
+
+COMO ABRIR
+  1) Instale uma vez:   py -3.13 -m pip install PySide6
+  2) Na pasta onde está este arquivo, execute:   py main.py
+  (a pasta "winoptimizer" precisa ficar ao lado do main.py)
+
+ONDE ESTÁ CADA COISA  (pasta winoptimizer/)
+  config.py        constantes: cores, caminhos, lista de opções (SETTING_GROUPS), avisos
+  translations.py  textos em inglês, espanhol, chinês e russo (o português é o original)
+  appearance.py    tema claro/escuro e idioma (T, Tf, translate_tree)
+  system.py        executar programas do Windows sem shell, log, JSON
+  security.py      assinatura (HMAC) e proteção (DPAPI) dos arquivos de dados
+  accounts.py      contas, login, relogin como administrador, manter conectado
+  storage.py       estado dos botões, preferências, dados de restauração
+  registry.py      registro do Windows (só valores da lista permitida)
+  winapi.py        API do Windows (mouse, animações, transparência)
+  tweaks.py        as otimizações (apply_setting) e a restauração
+  diagnostics.py   aba Diagnóstico: verificações de leitura (nada é alterado)
+  monitor.py       CPU, memória, disco, GPU e temperaturas (leituras reais)
+  workers.py       threads para não travar a interface
+  widgets.py       componentes visuais (botões, toggle, barra de título...)
+  dialogs.py       janelas de mensagem, escolha, confirmação e progresso
+  pages/           uma página por arquivo: dashboard, settings (opções), apps, repair, diagnostics, history, restore, appsettings
+  navigation.py    grupos do menu lateral e busca
+  impact.py        selos Seguro / Reversível / Reinicia o PC de cada opção
+  login.py         tela de login
+  styles.py        estilo geral (QSS) e aplicação de tema/idioma
+  mainwindow.py    janela principal (login e painel numa só janela; engrenagem = Configurações)
+  intro.py         animação de abertura
+  icon_data.py     ícone embutido (foguete)
+  intro_data.py    animação da intro embutida (WebP animado)
+  (icone_winoptimizer.ico na pasta principal: use no .exe, ex. --icon icone_winoptimizer.ico)
+  app.py           função main()
+
+DICAS PARA ACHAR BUGS
+  - Erro de lista/tela:       a página em pages/ ou widgets.py
+  - Erro ao aplicar opção:    tweaks.py (apply_setting) e registry.py
+  - Erro de login:            accounts.py e security.py
+  - Texto sem tradução:       translations.py (adicione a chave em português)
+  - Opção nova:               config.py (SETTING_GROUPS) + tweaks.py (apply_setting)
+                              + translations.py (textos nos 4 idiomas)
+  - Aviso "i" de uma opção:   INFO em config.py; "i" ao lado do título da aba: PAGE_INFO
+  - Botão "Limpar":           inclua o id em CLEAN_ACTIONS (config.py)
+  - O arquivo optimizer.log (em %APPDATA%\WinOptimizer) registra os erros.
+
+OPCIONAL: coloque uma pasta "fonts" ao lado do main.py com PirataOne-Regular.ttf
+para usar uma fonte gótica nos títulos.
+
+PROGRAMA GRATUITO
+  - Não há key, licença nem aba Admin: depois do login todas as opções ficam liberadas.
+  - Para gerar o programa, dê dois cliques em gerar_exe.bat. Ele faz tudo sozinho e deixa em dist:
+      WinOptimizer_Setup.exe          instalador (um arquivo só): é este que vai no link de download
+      WinOptimizer_v0.68_portatil.zip versão sem instalar
+      WinOptimizer\WinOptimizer.exe   para testar no seu PC
+  - Menos alarme de antivírus: o .exe agora sai em pasta (--onedir), sem compressão UPX (--noupx)
+    e com nome, versão e autor gravados (versao.txt). O instalador é feito pelo Inno Setup,
+    que o gerar_exe.bat instala sozinho pelo winget se não estiver no PC.
+  - Alternativa: gerar_exe_nuitka.bat compila com o Nuitka (demora mais, costuma dar ainda menos alarme).
+  - Versão nova: troque VERSAO no gerar_exe.bat e os números no versao.txt.
+  - Cada conta continua ligada ao computador onde foi criada (processador, placa-mãe e placa de vídeo).
