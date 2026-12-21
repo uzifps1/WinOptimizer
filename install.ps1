@@ -5,24 +5,34 @@
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$url  = 'https://www.dropbox.com/scl/fi/a1l4bvm5fa8lutdlukojc/WinOptimizer_Setup.exe?rlkey=xzyqn6llro8h6qix5yr4h5ltb&st=gq3dxqnj&dl=1'
+# Fontes do download, na ordem: GitHub (principal) e Dropbox (reserva).
+# Versão nova: troque v0.69 pela tag da nova release.
+$fontes = @(
+    'https://github.com/uzifps1/WinOptimizer/releases/download/v0.69/WinOptimizer_Setup.exe',
+    'https://www.dropbox.com/scl/fi/a1l4bvm5fa8lutdlukojc/WinOptimizer_Setup.exe?rlkey=xzyqn6llro8h6qix5yr4h5ltb&st=gq3dxqnj&dl=1'
+)
 $dest = Join-Path $env:TEMP 'WinOptimizer_Setup.exe'
 
 Write-Host ''
 Write-Host '  WinOptimizer - by uzifps1' -ForegroundColor Magenta
-Write-Host '  Baixando o instalador...' -ForegroundColor Cyan
 
-try {
-    $ProgressPreference = 'SilentlyContinue'   # deixa o download bem mais rápido
-    Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
-} catch {
-    Write-Host "  Não foi possível baixar: $($_.Exception.Message)" -ForegroundColor Red
-    Write-Host '  Baixe pelo site ou pelo GitHub: https://github.com/uzifps1/WinOptimizer/releases' -ForegroundColor Yellow
-    return
+$ok = $false
+$ProgressPreference = 'SilentlyContinue'   # deixa o download bem mais rápido
+foreach ($url in $fontes) {
+    $nome = if ($url -like '*github.com*') { 'GitHub' } else { 'Dropbox' }
+    Write-Host "  Baixando o instalador ($nome)..." -ForegroundColor Cyan
+    try {
+        Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
+        if ((Get-Item $dest).Length -gt 1MB) { $ok = $true; break }
+        Write-Host "  O arquivo veio incompleto pelo $nome. Tentando a outra fonte..." -ForegroundColor Yellow
+    } catch {
+        Write-Host "  Não deu pelo $nome. Tentando a outra fonte..." -ForegroundColor Yellow
+    }
 }
 
-if ((Get-Item $dest).Length -lt 1MB) {
-    Write-Host '  O arquivo baixado veio incompleto. Tente de novo em alguns minutos.' -ForegroundColor Red
+if (-not $ok) {
+    Write-Host '  Não foi possível baixar o instalador agora.' -ForegroundColor Red
+    Write-Host '  Baixe pelo GitHub: https://github.com/uzifps1/WinOptimizer/releases' -ForegroundColor Yellow
     return
 }
 
