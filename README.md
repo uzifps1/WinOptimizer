@@ -9,7 +9,7 @@
 Limpeza, desempenho, modo jogo e privacidade em um painel só, com tudo reversível.
 
 [![Download](https://img.shields.io/github/v/release/SEU-USUARIO/WinOptimizer?label=download&style=for-the-badge&color=7B2FF7)](https://github.com/SEU-USUARIO/WinOptimizer/releases/latest/download/WinOptimizer_Setup.exe)
-[![Licença](https://img.shields.io/github/license/SEU-USUARIO/WinOptimizer?style=for-the-badge&color=2F80FF)](LICENSE)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-uso%20gratuito%2C%20venda%20proibida-2F80FF?style=for-the-badge)](LICENSE)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](#)
 [![YouTube](https://img.shields.io/badge/YouTube-uzifps-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@uzifps1)
 
@@ -132,10 +132,23 @@ Para pedir ajuda com um erro, mande junto o arquivo `%APPDATA%\WinOptimizer\opti
 
 ## 📄 Licença
 
-Distribuído sob a licença **GPL-3.0**: você pode usar, estudar, modificar e compartilhar, mas qualquer versão modificada que for distribuída também precisa ter o código aberto. Veja o arquivo [LICENSE](LICENSE).
+O código é aberto para **ver, estudar e aprender**, mas o programa **não pode ser vendido**.
+
+✅ **Pode:**
+- Baixar e usar o WinOptimizer de graça, no seu PC
+- Ler e estudar o código
+- Modificar para uso pessoal
+- Compartilhar o link oficial deste repositório
+
+❌ **Não pode:**
+- Vender, alugar ou cobrar de qualquer forma pelo WinOptimizer, original ou modificado
+- Redistribuir o programa ou versões modificadas como se fossem seus, ou remover os créditos do criador
+- Usar o código ou o nome WinOptimizer em produtos pagos
+
+Todos os direitos reservados © 2026 uzifps1. Veja os termos completos no arquivo [LICENSE](LICENSE).
 
 <div align="center">
 
-Feito por **Draco** · [YouTube: uzifps](https://www.youtube.com/@uzifps1)
+Feito por **uzifps1** · [YouTube: uzifps](https://www.youtube.com/@uzifps1)
 
 </div>
